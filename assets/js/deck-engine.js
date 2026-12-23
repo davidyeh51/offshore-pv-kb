@@ -52,7 +52,7 @@
             <button class="btn btn-ghost btn-sm" id="btn-prev">← 上一頁</button>
             <span class="slide-counter" id="slide-counter">1 / ${total}</span>
             <button class="btn btn-primary btn-sm" id="btn-next">下一頁 →</button>
-            <span style="font-size:0.78rem;color:#94A3B8;margin-left:8px;">建議導讀：10 分鐘（平均約 ${Math.round(600 / total)} 秒／頁）</span>
+            <span style="font-size:0.78rem;color:#94A3B8;margin-left:8px;">建議導讀：${deckMeta.durationMin || 15} 分鐘（平均約 ${Math.round(((deckMeta.durationMin || 15) * 60) / total)} 秒／頁）</span>
           </div>
 
           <section class="deck-drawer hidden" id="drawer-notes"></section>

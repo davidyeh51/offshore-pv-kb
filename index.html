@@ -50,7 +50,7 @@
     <div class="hero-inner">
       <div class="hero-eyebrow">🌊 麥肯錫架構知識萃取 · 預留多會議擴充框架 · 全繁體中文</div>
       <h1>離岸光電知識庫</h1>
-      <p class="hero-lead">彙整各場國內外離岸與海上浮動式太陽光電研討會，以「每份簡報為一單位」轉化為 10 分鐘麥肯錫精華簡報與重繪 SVG 圖表。支援跨會議全文關鍵字檢索、團隊協作筆記與 Google 帳號權限分級。</p>
+      <p class="hero-lead">彙整各場國內外離岸與海上浮動式太陽光電研討會，以「每份簡報為一單位」轉化為 15 分鐘麥肯錫深度簡報與原圖／原表轉繪 SVG 向量圖表。支援跨會議全文關鍵字檢索、團隊協作筆記與 Google 帳號權限分級。</p>
 
       <div class="search-box">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
@@ -73,8 +73,8 @@
 
       <div class="kpi-strip">
         <div class="kpi-card"><div class="kpi-val" id="kpi-events">1</div><div class="kpi-label">已收錄研討會議（可無限擴充）</div></div>
-        <div class="kpi-card"><div class="kpi-val" id="kpi-decks">4</div><div class="kpi-label">獨立 10 分鐘麥肯錫簡報</div></div>
-        <div class="kpi-card"><div class="kpi-val" id="kpi-slides">50</div><div class="kpi-label">精華簡報頁數（含重繪 SVG）</div></div>
+        <div class="kpi-card"><div class="kpi-val" id="kpi-decks">4</div><div class="kpi-label">獨立 15 分鐘麥肯錫深度簡報</div></div>
+        <div class="kpi-card"><div class="kpi-val" id="kpi-slides">72</div><div class="kpi-label">深度簡報頁數（含 40+ 幅原圖轉繪 SVG）</div></div>
         <div class="kpi-card"><div class="kpi-val" id="kpi-source-pages">126</div><div class="kpi-label">原始簡報 PDF 總頁數</div></div>
       </div>
     </div>
@@ -105,9 +105,9 @@
     <section id="decks">
       <div class="section-header">
         <div>
-          <div class="section-kicker">MCKINSEY 10-MIN BRIEFING DECKS</div>
-          <h2 class="section-title">各場主題簡報（每份獨立網頁）</h2>
-          <p class="section-desc">每份簡報含金字塔行動結論標題、重繪 SVG 向量圖表、三段式講稿備忘錄與 Supabase 團隊筆記。</p>
+          <div class="section-kicker">MCKINSEY 15-MIN DEEP-DIVE BRIEFING DECKS</div>
+          <h2 class="section-title">各場主題簡報（每份獨立網頁 · 15 分鐘版）</h2>
+          <p class="section-desc">每份 18 頁完整深度簡報，將原簡報核心圖面、曲線與表格全面轉繪為高解析繁體中文 SVG，附三段式講稿備忘與團隊筆記。</p>
         </div>
       </div>
       <div class="decks-grid" id="decks-mount"></div>
@@ -247,7 +247,7 @@
             </div>
             <div class="deck-card-footer">
               <span style="font-size:0.78rem;color:#64748B;">原檔：${esc(d.sourceFile)}</span>
-              <a class="btn btn-primary btn-sm" href="${esc(d.deckPath)}">開啟 10 分鐘簡報 →</a>
+              <a class="btn btn-primary btn-sm" href="${esc(d.deckPath)}">開啟 15 分鐘簡報 →</a>
             </div>
           </article>
         `).join('');
