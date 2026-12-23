@@ -30,9 +30,9 @@
         </div>
       </a>
       <nav class="topbar-nav">
-        <a class="nav-link active" href="#events">會議總覽</a>
-        <a class="nav-link" href="#decks">主題簡報</a>
-        <a class="nav-link" href="#synthesis">戰略洞察</a>
+        <a class="nav-link active" href="#sheet=decks" id="nav-sheet-decks">研討會簡報</a>
+        <a class="nav-link" href="#sheet=news" id="nav-sheet-news">新聞報導</a>
+        <a class="nav-link" href="#synthesis" id="nav-synthesis">戰略洞察</a>
         <button class="btn btn-ghost btn-sm hidden" id="btn-my-bookmarks">★ 我的收藏</button>
         <button class="btn btn-ghost btn-sm hidden" id="btn-admin-panel">⚙ 管理者後台</button>
       </nav>
@@ -66,6 +66,8 @@
         <span class="chip" data-q="PREN">PREN / 雙相鋼</span>
         <span class="chip" data-q="SCC">SCC 抗開裂</span>
         <span class="chip" data-q="沙波">彰濱沙波</span>
+        <span class="chip" data-q="華能">中國華能</span>
+        <span class="chip" data-q="15級">15級颱風</span>
         <span class="chip" data-q="Merganser">Merganser</span>
       </div>
 
@@ -74,15 +76,30 @@
       <div class="kpi-strip">
         <div class="kpi-card"><div class="kpi-val" id="kpi-events">1</div><div class="kpi-label">已收錄研討會議（可無限擴充）</div></div>
         <div class="kpi-card"><div class="kpi-val" id="kpi-decks">4</div><div class="kpi-label">獨立 15 分鐘麥肯錫深度簡報</div></div>
-        <div class="kpi-card"><div class="kpi-val" id="kpi-slides">72</div><div class="kpi-label">深度簡報頁數（含 40+ 幅原圖轉繪 SVG）</div></div>
-        <div class="kpi-card"><div class="kpi-val" id="kpi-source-pages">126</div><div class="kpi-label">原始簡報 PDF 總頁數</div></div>
+        <div class="kpi-card"><div class="kpi-val" id="kpi-slides">72</div><div class="kpi-label">深度簡報頁數（含 54 幅原圖轉繪 SVG）</div></div>
+        <div class="kpi-card"><div class="kpi-val" id="kpi-news">1</div><div class="kpi-label">收錄國際新聞報導（全中文摘要）</div></div>
       </div>
     </div>
   </section>
 
+  <!-- Sheet Switcher Tabs -->
+  <div class="sheet-tabs-bar">
+    <div class="sheet-tabs-inner">
+      <button class="sheet-tab active" data-sheet="decks" id="tab-sheet-decks">
+        📊 研討會簡報庫 <span class="sheet-count" id="tab-count-decks">4</span>
+      </button>
+      <button class="sheet-tab" data-sheet="news" id="tab-sheet-news">
+        📰 新聞報導（中文摘要） <span class="sheet-count" id="tab-count-news">1</span>
+      </button>
+    </div>
+  </div>
+
   <main class="container">
     <!-- Auth / Access Status Banner -->
     <div id="access-banner-mount"></div>
+
+    <!-- ═══════════ SHEET 1: 研討會簡報庫 ═══════════ -->
+    <div id="sheet-panel-decks">
 
     <!-- Section 1: Events -->
     <section id="events">
@@ -166,6 +183,32 @@
         </div>
       </div>
     </section>
+    </div><!-- /#sheet-panel-decks -->
+
+    <!-- ═══════════ SHEET 2: 新聞報導（中文摘要） ═══════════ -->
+    <div id="sheet-panel-news" class="hidden">
+      <div class="section-header" style="margin-top:0;">
+        <div>
+          <div class="section-kicker">OFFSHORE PV NEWS INTELLIGENCE</div>
+          <h2 class="section-title">新聞報導追蹤（全中文摘要）</h2>
+          <p class="section-desc">持續收錄全球離岸與海上浮動式光電最新專案、技術突破、政策法規與市場動態，每則皆附繁體中文摘要、關鍵指標與戰略啟發。</p>
+        </div>
+        <button class="btn btn-primary btn-sm hidden" id="btn-add-news">＋ 新增新聞報導</button>
+      </div>
+
+      <div class="news-toolbar">
+        <div class="news-filter-pills" id="news-cat-pills">
+          <button class="pill-btn active" data-cat="all">全部類別</button>
+          <button class="pill-btn" data-cat="示範專案">示範專案</button>
+          <button class="pill-btn" data-cat="技術突破">技術突破</button>
+          <button class="pill-btn" data-cat="政策法規">政策法規</button>
+          <button class="pill-btn" data-cat="市場動態">市場動態</button>
+        </div>
+        <input class="input" id="news-local-filter" type="search" placeholder="篩選新聞標題、地區、關鍵字..." style="max-width:280px;">
+      </div>
+
+      <div class="news-list" id="news-mount"></div>
+    </div><!-- /#sheet-panel-news -->
   </main>
 
   <footer class="footer">
@@ -182,6 +225,10 @@
       let EVENTS = [];
       let DECKS = [];
       let SEARCH_INDEX = [];
+      let NEWS = [];
+      let activeSheet = 'decks';
+      let newsCategory = 'all';
+      let newsLocalQuery = '';
 
       function esc(s) {
         return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -253,6 +300,191 @@
         `).join('');
       }
 
+      function switchSheet(sheet, highlightNewsId) {
+        activeSheet = sheet === 'news' ? 'news' : 'decks';
+        document.getElementById('sheet-panel-decks').classList.toggle('hidden', activeSheet !== 'decks');
+        document.getElementById('sheet-panel-news').classList.toggle('hidden', activeSheet !== 'news');
+        document.getElementById('tab-sheet-decks').classList.toggle('active', activeSheet === 'decks');
+        document.getElementById('tab-sheet-news').classList.toggle('active', activeSheet === 'news');
+        document.getElementById('nav-sheet-decks').classList.toggle('active', activeSheet === 'decks');
+        document.getElementById('nav-sheet-news').classList.toggle('active', activeSheet === 'news');
+        window.history.replaceState(null, '', activeSheet === 'news' ? '#sheet=news' : '#sheet=decks');
+        if (activeSheet === 'news' && highlightNewsId) {
+          setTimeout(() => {
+            const el = document.getElementById('news-' + highlightNewsId);
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              el.classList.add('highlight-flash');
+              setTimeout(() => el.classList.remove('highlight-flash'), 2400);
+            }
+          }, 80);
+        }
+      }
+      window.switchSheet = switchSheet;
+
+      function renderNews() {
+        const mount = document.getElementById('news-mount');
+        const q = (newsLocalQuery || '').trim().toLowerCase();
+        const isAdm = window.OPVKB_AUTH && window.OPVKB_AUTH.isAdmin();
+
+        const list = NEWS.filter(n => {
+          if (newsCategory !== 'all' && n.category !== newsCategory) return false;
+          if (!q) return true;
+          const hay = [n.title_zh, n.title_orig, n.source_name, n.region, n.category, n.summary_zh, n.takeaway_zh, ...(n.key_points || []), ...(n.tags || [])].join(' ').toLowerCase();
+          return q.split(/\s+/).every(t => hay.includes(t));
+        });
+
+        if (list.length === 0) {
+          mount.innerHTML = '<div class="card" style="color:#64748B;">目前沒有符合條件的新聞報導。</div>';
+          return;
+        }
+
+        mount.innerHTML = list.map(n => {
+          const metrics = n.metrics || n.metrics_json || [];
+          return `
+            <article class="news-card" id="news-${esc(n.id)}">
+              <div class="news-card-head">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="session-pill">${esc(n.published_date)}</span>
+                    <span class="tag tag-teal">${esc(n.category || '新聞')}</span>
+                    ${n.region ? `<span class="tag tag-slate">📍 ${esc(n.region)}</span>` : ''}
+                    <span style="font-size:0.8rem;color:#64748B;">來源：<strong>${esc(n.source_name)}</strong></span>
+                  </div>
+                  <h3 class="news-title-zh">${esc(n.title_zh)}</h3>
+                  ${n.title_orig ? `<div class="news-title-orig">${esc(n.title_orig)}</div>` : ''}
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  ${n.source_url ? `<a class="btn btn-outline btn-sm" href="${esc(n.source_url)}" target="_blank" rel="noopener noreferrer">閱讀原文 ↗</a>` : ''}
+                  ${isAdm ? `<button class="btn btn-danger btn-sm" data-del-news="${esc(n.id)}">刪除</button>` : ''}
+                </div>
+              </div>
+
+              <p style="margin:10px 0 12px;font-size:0.94rem;color:#1E293B;line-height:1.75;">${esc(n.summary_zh)}</p>
+
+              ${metrics.length ? `
+                <div class="news-metrics-grid">
+                  ${metrics.map(m => `
+                    <div class="news-metric">
+                      <div class="m-l">${esc(m.label)}</div>
+                      <div class="m-v">${esc(m.value)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              ${(n.key_points || []).length ? `
+                <div style="margin:12px 0;">
+                  <div style="font-size:0.84rem;font-weight:700;color:#0B1F3A;margin-bottom:6px;">📌 重點摘要</div>
+                  <ul class="deck-takeaways" style="margin-bottom:0;">
+                    ${n.key_points.map(pt => `<li>${esc(pt)}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+
+              ${n.takeaway_zh ? `
+                <div class="news-takeaway">
+                  <strong>💡 進金生離岸光電觀察啟發：</strong>${esc(n.takeaway_zh)}
+                </div>
+              ` : ''}
+
+              <div class="tag-list">${(n.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+            </article>
+          `;
+        }).join('');
+
+        mount.querySelectorAll('[data-del-news]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const id = btn.dataset.delNews;
+            if (!confirm('確定從 Supabase 刪除此則新聞？')) return;
+            const sb = window.OPVKB_AUTH.getClient();
+            const { error } = await sb.from('opvkb_news').delete().eq('id', id);
+            if (error) { alert('刪除失敗：' + error.message); return; }
+            NEWS = NEWS.filter(x => x.id !== id);
+            updateNewsCounts();
+            renderNews();
+          });
+        });
+      }
+
+      function updateNewsCounts() {
+        const elKpi = document.getElementById('kpi-news');
+        const elTab = document.getElementById('tab-count-news');
+        if (elKpi) elKpi.textContent = NEWS.length;
+        if (elTab) elTab.textContent = NEWS.length;
+      }
+
+      function openAddNewsModal() {
+        const auth = window.OPVKB_AUTH;
+        if (!auth || !auth.isAdmin()) { alert('僅限管理者帳號可新增新聞。'); return; }
+        openModal(`
+          <div class="modal-head">
+            <div>
+              <h3 style="margin:0;color:#0B1F3A;">📰 新增離岸光電新聞（繁體中文摘要）</h3>
+              <div style="font-size:0.82rem;color:#64748B;">儲存後將直接寫入 Supabase <code>opvkb_news</code> 並立即出現在新聞分頁與搜尋中。</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="closeModal()">關閉</button>
+          </div>
+          <div class="news-form-grid">
+            <div><label style="font-size:0.8rem;font-weight:700;">中文標題 *</label><input class="input" id="nw-title-zh" placeholder="例：中國華能完成抗 15 級颱風離岸光電示範"></div>
+            <div><label style="font-size:0.8rem;font-weight:700;">原文標題（選填）</label><input class="input" id="nw-title-orig" placeholder="Original English Title"></div>
+            <div><label style="font-size:0.8rem;font-weight:700;">來源媒體 *</label><input class="input" id="nw-source" placeholder="例：pv magazine International"></div>
+            <div><label style="font-size:0.8rem;font-weight:700;">原文連結 URL *</label><input class="input" id="nw-url" placeholder="https://..."></div>
+            <div><label style="font-size:0.8rem;font-weight:700;">發布日期 *</label><input class="input" id="nw-date" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+            <div><label style="font-size:0.8rem;font-weight:700;">地區</label><input class="input" id="nw-region" placeholder="例：荷蘭北海／臺灣彰濱"></div>
+            <div>
+              <label style="font-size:0.8rem;font-weight:700;">類別</label>
+              <select class="select" id="nw-cat">
+                <option value="示範專案">示範專案</option>
+                <option value="技術突破">技術突破</option>
+                <option value="政策法規">政策法規</option>
+                <option value="市場動態">市場動態</option>
+              </select>
+            </div>
+            <div><label style="font-size:0.8rem;font-weight:700;">標籤（逗號分隔）</label><input class="input" id="nw-tags" placeholder="離岸光電, 風光互補, 抗颱"></div>
+          </div>
+          <div style="margin-bottom:10px;"><label style="font-size:0.8rem;font-weight:700;">中文摘要 *</label><textarea class="textarea" id="nw-summary" rows="3" placeholder="以繁體中文簡明扼要總結本則報導核心內容..."></textarea></div>
+          <div style="margin-bottom:10px;"><label style="font-size:0.8rem;font-weight:700;">重點條列（每行一點）</label><textarea class="textarea" id="nw-points" rows="3" placeholder="第一點&#10;第二點"></textarea></div>
+          <div style="margin-bottom:14px;"><label style="font-size:0.8rem;font-weight:700;">對團隊戰略啟發（選填）</label><textarea class="textarea" id="nw-takeaway" rows="2" placeholder="本則新聞對進金生場址或技術評估的啟示..."></textarea></div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button class="btn btn-outline btn-sm" onclick="closeModal()">取消</button>
+            <button class="btn btn-primary btn-sm" id="nw-submit-btn">儲存新聞</button>
+          </div>
+        `);
+
+        document.getElementById('nw-submit-btn')?.addEventListener('click', async () => {
+          const title_zh = document.getElementById('nw-title-zh').value.trim();
+          const summary_zh = document.getElementById('nw-summary').value.trim();
+          const source_url = document.getElementById('nw-url').value.trim();
+          const published_date = document.getElementById('nw-date').value;
+          if (!title_zh || !summary_zh || !published_date) { alert('請填寫中文標題、日期與中文摘要。'); return; }
+          const rec = {
+            id: 'news-' + published_date.replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 7),
+            title_zh,
+            title_orig: document.getElementById('nw-title-orig').value.trim(),
+            source_name: document.getElementById('nw-source').value.trim() || '網路報導',
+            source_url,
+            published_date,
+            region: document.getElementById('nw-region').value.trim(),
+            category: document.getElementById('nw-cat').value,
+            summary_zh,
+            key_points: document.getElementById('nw-points').value.split('\n').map(s => s.trim()).filter(Boolean),
+            metrics_json: [],
+            takeaway_zh: document.getElementById('nw-takeaway').value.trim(),
+            tags: document.getElementById('nw-tags').value.split(/[,，]/).map(s => s.trim()).filter(Boolean),
+            created_by: auth.getState().profile.email
+          };
+          const sb = auth.getClient();
+          const { error } = await sb.from('opvkb_news').insert([rec]);
+          if (error) { alert('儲存失敗：' + error.message); return; }
+          auth.logAudit('create_news', rec.id, { title: rec.title_zh });
+          NEWS.unshift(rec);
+          updateNewsCounts();
+          renderNews();
+          closeModal();
+        });
+      }
+
       function performSearch(raw) {
         const q = (raw || '').trim();
         const mount = document.getElementById('search-results-mount');
@@ -261,16 +493,32 @@
         if (!q) { mount.innerHTML = ''; return; }
 
         const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-        const hits = SEARCH_INDEX.filter(item => terms.every(t => item.searchText.includes(t)));
+        const deckHits = SEARCH_INDEX.filter(item => terms.every(t => item.searchText.includes(t)));
+        const newsHits = NEWS.filter(n => {
+          const hay = [n.title_zh, n.title_orig, n.source_name, n.region, n.category, n.summary_zh, n.takeaway_zh, ...(n.key_points || []), ...(n.tags || [])].join(' ').toLowerCase();
+          return terms.every(t => hay.includes(t));
+        });
+        const totalHits = deckHits.length + newsHits.length;
 
         mount.innerHTML = `
           <div class="search-results">
             <div class="sr-header">
-              <strong style="color:#0B1F3A;">🔎 搜尋「${esc(q)}」找到 ${hits.length} 筆對應簡報頁面</strong>
-              <span style="font-size:0.8rem;color:#64748B;">點擊直接開啟並跳至該頁</span>
+              <strong style="color:#0B1F3A;">🔎 搜尋「${esc(q)}」找到 ${totalHits} 筆結果（簡報 ${deckHits.length} 頁｜新聞 ${newsHits.length} 則）</strong>
+              <span style="font-size:0.8rem;color:#64748B;">點擊直接開啟對應簡報頁碼或切換新聞分頁</span>
             </div>
-            ${hits.length === 0 ? '<div style="color:#64748B;font-size:0.9rem;">找不到完全符合的頁面，請嘗試較短的關鍵字（例如 <code>DNV</code>、<code>PREN</code>、<code>8.41</code>、<code>TOPCon</code>）。</div>' : ''}
-            ${hits.slice(0, 20).map(h => `
+            ${totalHits === 0 ? '<div style="color:#64748B;font-size:0.9rem;">找不到完全符合的內容，請嘗試較短的關鍵字（例如 <code>DNV</code>、<code>PREN</code>、<code>8.41</code>、<code>TOPCon</code>、<code>華能</code>）。</div>' : ''}
+            ${newsHits.map(n => `
+              <a class="sr-item" href="#sheet=news" data-jump-news="${esc(n.id)}">
+                <div class="sr-meta">
+                  <span class="tag tag-teal" style="font-size:0.7rem;">📰 新聞報導 · ${esc(n.published_date)}</span>
+                  <span>${esc(n.source_name)}</span>
+                  ${n.region ? `<span>· ${esc(n.region)}</span>` : ''}
+                </div>
+                <div class="sr-title">${highlight(n.title_zh, q)}</div>
+                <div class="sr-snippet">${highlight((n.summary_zh || '').slice(0, 170), q)}...</div>
+              </a>
+            `).join('')}
+            ${deckHits.slice(0, 20).map(h => `
               <a class="sr-item" href="${esc(h.url)}">
                 <div class="sr-meta">
                   <span class="session-pill" style="font-size:0.7rem;padding:2px 8px;">${esc(h.sessionNo)} · P${h.slideNo}</span>
@@ -283,6 +531,13 @@
             `).join('')}
           </div>
         `;
+
+        mount.querySelectorAll('[data-jump-news]').forEach(a => {
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchSheet('news', a.dataset.jumpNews);
+          });
+        });
       }
 
       function openModal(html) {
@@ -436,11 +691,13 @@
         const area = document.getElementById('auth-area');
         const btnBm = document.getElementById('btn-my-bookmarks');
         const btnAdm = document.getElementById('btn-admin-panel');
+        const btnAddNews = document.getElementById('btn-add-news');
         const banner = document.getElementById('access-banner-mount');
 
         if (!st.user) {
           btnBm.classList.add('hidden');
           btnAdm.classList.add('hidden');
+          btnAddNews?.classList.add('hidden');
           area.innerHTML = `<button class="btn btn-google btn-sm" id="btn-google-login">Google 登入</button>`;
           document.getElementById('btn-google-login')?.addEventListener('click', () => window.OPVKB_AUTH.signInWithGoogle());
           banner.innerHTML = `
@@ -464,6 +721,8 @@
 
         btnBm.classList.toggle('hidden', !isMem);
         btnAdm.classList.toggle('hidden', !isAdm);
+        btnAddNews?.classList.toggle('hidden', !isAdm);
+        renderNews();
 
         area.innerHTML = `
           <span class="role-badge ${badgeCls}">${badgeTxt}</span>
@@ -492,20 +751,37 @@
       }
 
       async function boot() {
-        const [evRes, dkRes, idxRes] = await Promise.all([
+        const [evRes, dkRes, idxRes, nwRes] = await Promise.all([
           fetch('data/events.json'),
           fetch('data/decks.json'),
-          fetch('data/search-index.json')
+          fetch('data/search-index.json'),
+          fetch('data/news.json')
         ]);
         EVENTS = await evRes.json();
         DECKS = await dkRes.json();
         SEARCH_INDEX = await idxRes.json();
+        NEWS = await nwRes.json();
+
+        // Try merging live news from Supabase opvkb_news (non-blocking)
+        try {
+          const sb = window.OPVKB_AUTH?.getClient();
+          if (sb) {
+            const { data: sbNews } = await sb.from('opvkb_news').select('*').order('published_date', { ascending: false });
+            if (Array.isArray(sbNews) && sbNews.length) {
+              const map = new Map();
+              NEWS.forEach(n => map.set(n.id, n));
+              sbNews.forEach(n => map.set(n.id, n));
+              NEWS = Array.from(map.values()).sort((a, b) => String(b.published_date).localeCompare(String(a.published_date)));
+            }
+          }
+        } catch (_) { /* fallback to static news.json */ }
 
         // KPIs
         document.getElementById('kpi-events').textContent = EVENTS.length;
         document.getElementById('kpi-decks').textContent = DECKS.length;
         document.getElementById('kpi-slides').textContent = SEARCH_INDEX.length;
-        document.getElementById('kpi-source-pages').textContent = DECKS.reduce((s, d) => s + (d.sourcePages || 0), 0);
+        document.getElementById('tab-count-decks').textContent = DECKS.length;
+        updateNewsCounts();
 
         // Event filter dropdown
         const sel = document.getElementById('filter-event');
@@ -522,6 +798,30 @@
 
         renderEvents('all');
         renderDecks('all');
+        renderNews();
+
+        // Sheet tab listeners
+        document.getElementById('tab-sheet-decks').addEventListener('click', () => switchSheet('decks'));
+        document.getElementById('tab-sheet-news').addEventListener('click', () => switchSheet('news'));
+        document.getElementById('nav-sheet-decks').addEventListener('click', (e) => { e.preventDefault(); switchSheet('decks'); });
+        document.getElementById('nav-sheet-news').addEventListener('click', (e) => { e.preventDefault(); switchSheet('news'); });
+        document.getElementById('nav-synthesis').addEventListener('click', () => switchSheet('decks'));
+        if (window.location.hash.includes('sheet=news')) switchSheet('news');
+
+        // News filters & add button
+        document.querySelectorAll('#news-cat-pills .pill-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#news-cat-pills .pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            newsCategory = btn.dataset.cat;
+            renderNews();
+          });
+        });
+        document.getElementById('news-local-filter').addEventListener('input', (e) => {
+          newsLocalQuery = e.target.value;
+          renderNews();
+        });
+        document.getElementById('btn-add-news').addEventListener('click', openAddNewsModal);
 
         // Search bindings
         const inp = document.getElementById('search-input');

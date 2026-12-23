@@ -185,3 +185,34 @@ CREATE POLICY opvkb_audit_member_insert ON public.opvkb_audit_logs
 DROP POLICY IF EXISTS opvkb_audit_admin_read ON public.opvkb_audit_logs;
 CREATE POLICY opvkb_audit_admin_read ON public.opvkb_audit_logs
   FOR SELECT TO authenticated USING (public.opvkb_is_admin());
+
+-- 新聞報導資料表 (opvkb_news) 與 RLS
+CREATE TABLE IF NOT EXISTS public.opvkb_news (
+  id text PRIMARY KEY,
+  title_zh text NOT NULL,
+  title_orig text NOT NULL DEFAULT '',
+  source_name text NOT NULL DEFAULT '',
+  source_url text NOT NULL DEFAULT '',
+  published_date date NOT NULL,
+  region text NOT NULL DEFAULT '',
+  category text NOT NULL DEFAULT '示範專案',
+  summary_zh text NOT NULL DEFAULT '',
+  key_points text[] NOT NULL DEFAULT '{}',
+  metrics_json jsonb NOT NULL DEFAULT '[]'::jsonb,
+  takeaway_zh text NOT NULL DEFAULT '',
+  tags text[] NOT NULL DEFAULT '{}',
+  created_by text DEFAULT 'davidyeh51@gmail.com',
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.opvkb_news ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS opvkb_news_public_read ON public.opvkb_news;
+CREATE POLICY opvkb_news_public_read ON public.opvkb_news
+  FOR SELECT TO anon, authenticated USING (true);
+
+DROP POLICY IF EXISTS opvkb_news_admin_write ON public.opvkb_news;
+CREATE POLICY opvkb_news_admin_write ON public.opvkb_news
+  FOR ALL TO authenticated
+  USING (public.opvkb_is_admin()) WITH CHECK (public.opvkb_is_admin());
