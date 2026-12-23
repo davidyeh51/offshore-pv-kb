@@ -1,0 +1,90 @@
+[
+  {
+    "id": "dk-01",
+    "eventId": "ev-20261211-forum",
+    "sessionNo": "主題一",
+    "title": "海上光電發展趨勢",
+    "subtitle": "國際技術演進與臺灣海域環境挑戰",
+    "speaker": "楊瑞源 教授",
+    "affiliation": "國立成功大學 水利及海洋工程學系",
+    "sourceFile": "1. 海上光電發展趨勢_交流會版_v6_終.pdf",
+    "sourcePages": 48,
+    "deckPath": "decks/deck-01.html",
+    "durationMin": 10,
+    "slideCount": 12,
+    "summary": "以「國際趨勢 → 臺灣場址 → 系統設計 → 測試驗證」四段架構，釐清全球浮動式光電市場規模與真實海上成熟度差異，剖析臺灣季風疲勞、颱風聯合極值與彰濱沙波海床動態挑戰，並提出 DNV 2026 標準與五階段驗證閉環。",
+    "keyTakeaways": [
+      "2025 年全球累積 PV 達 2.96 TW，但真正外海光電仍處 L3–L4 示範驗證階段",
+      "臺灣海域須分離評估季風累積疲勞 (FLS) 與颱風極限受力 (ULS/ALS)",
+      "彰濱外海沙波遷移改變海床高程，錨碇與海纜需多期多音束地形比對",
+      "2026 年 DNV 三大新標準提供框架，但暴露海域仍須搭配專項水槽與實海驗證"
+    ],
+    "tags": ["國際趨勢", "海氣象", "颱風", "沙波", "DNV", "繫纜", "錨碇", "Merganser", "Oceans of Energy"]
+  },
+  {
+    "id": "dk-02",
+    "eventId": "ev-20261211-forum",
+    "sessionNo": "主題二",
+    "title": "次世代浮動式離岸太陽光電",
+    "subtitle": "實海颱風損傷覆盤與 2028 結構升級設計",
+    "speaker": "董基旭 董事長",
+    "affiliation": "旭東環保科技 (1343)／台灣海上太陽光電產業協會",
+    "sourceFile": "2. 次世代浮動式離岸太陽光電_1211.pdf",
+    "sourcePages": 16,
+    "deckPath": "decks/deck-02.html",
+    "durationMin": 10,
+    "slideCount": 12,
+    "summary": "完整覆盤丹娜絲颱風實測最大波高 8.41 m（超越原水工試驗 7.2 m 條件）的受損關鍵，發表 2028 次世代浮動式系統五大結構與專利強化（外圍堰強度 +2.4 倍、浮筏式貨櫃支撐、內浮台 +1 倍強度與模組防脫落），並規劃 38 MW 風機共構陣列。",
+    "keyTakeaways": [
+      "丹娜絲颱風波浪浮標實測 Hmax = 8.41 m，高於原水工試驗設定之 7.2 m",
+      "外圍堰管徑由 Ø500 (管厚 29mm, SDR17) 升級為 Ø710 (管厚 44mm, SDR13.6)，強度增 2.4 倍",
+      "內浮台採 C 型管夾、雙螺母+螺紋膠、法蘭 2→3 支及底座統一 Ø225 管徑",
+      "單一陣列由 403m×403m (25 MW) 進化至 500m×500m (38 MW) 支援離岸風機共構"
+    ],
+    "tags": ["旭東環保", "丹娜絲颱風", "8.41m", "SDR13.6", "浮筏式", "HDPE", "風機共構", "專利設計"]
+  },
+  {
+    "id": "dk-03",
+    "eventId": "ev-20261211-forum",
+    "sessionNo": "主題三",
+    "title": "海上光電模組技術",
+    "subtitle": "耐候性能、可靠度與技術發展路徑",
+    "speaker": "楊世詮 經理",
+    "affiliation": "工業技術研究院 綠能與環境研究所",
+    "sourceFile": "3. 海上光電模組技術_耐候+可靠度+技術發展_F.pdf",
+    "sourcePages": 22,
+    "deckPath": "decks/deck-03.html",
+    "durationMin": 10,
+    "slideCount": 12,
+    "summary": "解析海上與傳統陸上模組五大材料差異，彙整 IEC 61215 / TS 63209 / 61701 與預計 2027.10 發布之 IEC TS 63637 規範演進，並比較四大國際浮台實證（TRL 5–6）與澎湖 34 週實測 PR 衰退數據，提出五階段國產模組產業路徑。",
+    "keyTakeaways": [
+      "海上模組必備：雙玻、POE/EPE 封裝、複合/耐蝕鋁框、雙層緻密鍍膜、IP68 灌封接線盒",
+      "IEC TS 63637 預計 2027.10 發布，新增熱衝擊、振動、鹽霧 PID 與附生物測試",
+      "澎湖 34 週實測 4 組模組平均 PR 下降 10.67%；TOPCon 降幅明顯小於 PERC",
+      "國際浮台實證顯示熱火災、連接軸承磨耗與夾具鬆動為核心改善項目"
+    ],
+    "tags": ["光電模組", "TOPCon", "PERC", "POE", "EPE", "IEC 61701", "IEC TS 63637", "澎湖實測", "TRL 5-6"]
+  },
+  {
+    "id": "dk-04",
+    "eventId": "ev-20261211-forum",
+    "sessionNo": "主題四",
+    "title": "雙相不鏽鋼海洋抗蝕技術",
+    "subtitle": "基礎原理、長壽命實證與嚴苛海域選材",
+    "speaker": "吉見敏彥 資深經理",
+    "affiliation": "日本製鐵株式會社 (Nippon Steel Corporation)",
+    "sourceFile": "4. NSC_Duplex Stainless Steels_v2.pdf",
+    "sourcePages": 40,
+    "deckPath": "decks/deck-04.html",
+    "durationMin": 10,
+    "slideCount": 12,
+    "summary": "從不鏽鋼鈍態膜原理出發，系統說明雙相不鏽鋼（肥粒鐵＋沃斯田鐵）的高強度、減厚減重與省稀有金屬（Ni、Mo）優勢，並以宮古島暴露、沖之鳥島 19 年暴露、CCT 360 循環及薄氯化物水膜 SCC 測試實證其在海洋光電支架與連接件上的關鍵價值。",
+    "keyTakeaways": [
+      "0.2% 降伏強度約沃斯田鐵 2 倍，同等載重可減厚減重約 25%–40%",
+      "NSSC 2120 較 SUS304 減 Ni 75%；NSSC 2351 較 SUS316L 減 Ni 58% 與 Mo 67%",
+      "CCT 360 循環與沖之鳥島 19 年實證顯示雙相鋼失重與最大蝕深大幅低於 SUS304/316L",
+      "720h 薄氯化物水膜 SCC 測試中，NSSC 2120 與 NSSC 2351 龜裂發生率皆為 0"
+    ],
+    "tags": ["日本製鐵", "雙相不鏽鋼", "NSSC 2120", "NSSC 2351", "SUS329J4L", "PREN", "SCC", "CCT", "防蝕材料"]
+  }
+]
